@@ -270,9 +270,9 @@ export const PagosView = ({ pagos, jugadores, categorias, onAdd, onDelete, onCon
                     <th className="px-3">Jugador</th>
                     <th>Período</th>
                     <th>Vence</th>
-                    <th>Cuota</th>
-                    <th>Pagado</th>
-                    <th>Saldo</th>
+                    <th className="text-end">Cuota</th>
+                    <th className="text-end">Pagado</th>
+                    <th className="text-end">Saldo</th>
                     <th>Método</th>
                     <th>Estado</th>
                     <th>Detalle</th>
@@ -296,9 +296,9 @@ export const PagosView = ({ pagos, jugadores, categorias, onAdd, onDelete, onCon
                         </td>
                         <td><span className="badge bg-primary-subtle text-primary">{MESES[p.mes - 1]} {p.anio}</span></td>
                         <td className={esVencida(p) ? 'text-danger fw-semibold' : 'text-muted'}>{p.vencimiento ? fmtFecha(p.vencimiento) : '-'}</td>
-                        <td className="fw-medium">{formatGs(p.monto)}</td>
-                        <td>{Number(p.montoPagado) > 0 ? <span className="text-success fw-medium">{formatGs(p.montoPagado)}</span> : '-'}</td>
-                        <td>{(Number(p.monto) - (Number(p.montoPagado) || 0)) > 0 ? <span className="text-danger fw-medium">{formatGs(Number(p.monto) - (Number(p.montoPagado) || 0))}</span> : '-'}</td>
+                        <td className="fw-medium text-end">{formatGs(p.monto)}</td>
+                        <td className="text-end">{Number(p.montoPagado) > 0 ? <span className="text-success fw-medium">{formatGs(p.montoPagado)}</span> : '-'}</td>
+                        <td className="text-end">{(Number(p.monto) - (Number(p.montoPagado) || 0)) > 0 ? <span className="text-danger fw-medium">{formatGs(Number(p.monto) - (Number(p.montoPagado) || 0))}</span> : '-'}</td>
                         <td>{p.metodo || '-'}</td>
                         <td>
                           {esVencida(p) ? (
@@ -370,9 +370,9 @@ export const PagosView = ({ pagos, jugadores, categorias, onAdd, onDelete, onCon
                   <tfoot className="table-light">
                     <tr>
                       <td colSpan="3" className="px-3 fw-bold">Totales</td>
-                      <td className="fw-bold">{formatGs(totalCuotas)}</td>
-                      <td className="fw-bold text-success">{formatGs(totalCobrado)}</td>
-                      <td className="fw-bold text-danger">{formatGs(totalSaldo)}</td>
+                      <td className="fw-bold text-end">{formatGs(totalCuotas)}</td>
+                      <td className="fw-bold text-success text-end">{formatGs(totalCobrado)}</td>
+                      <td className="fw-bold text-danger text-end">{formatGs(totalSaldo)}</td>
                       <td colSpan="4"></td>
                     </tr>
                   </tfoot>
